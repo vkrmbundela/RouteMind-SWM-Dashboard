@@ -31,12 +31,19 @@
         <div class="hero-content">
             <!-- Sponsor Logos -->
             <div class="sponsor-logos">
-                <img src="Daco_4233180.png" alt="IIT Hyderabad" class="sponsor-logo iith-logo">
-                <img src="horizontal-white-768x407.png" alt="Elan & nVision" class="sponsor-logo elan-logo">
-                <img src="GHMC_logo.png" alt="GHMC" class="sponsor-logo ghmc-logo">
+                <a href="https://www.iith.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit IIT Hyderabad website">
+                    <img src="Daco_4233180.png" alt="IIT Hyderabad" class="sponsor-logo iith-logo">
+                </a>
+                <a href="https://nvisionx.elan.org.in" target="_blank" rel="noopener noreferrer" aria-label="Visit Elan & nVision website">
+                    <img src="horizontal-white-768x407.png" alt="Elan & nVision" class="sponsor-logo elan-logo">
+                </a>
+                <a href="https://www.ghmc.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit GHMC website">
+                    <img src="GHMC_logo.png" alt="GHMC" class="sponsor-logo ghmc-logo">
+                </a>
             </div>
 
             <p class="tagline">nVisionX'26 Design Challenge</p>
+            <p class="team-name" style="font-size: 1.15rem; font-weight: 600; letter-spacing: 2px; color: #4ade80; margin: 0.5rem 0 0.25rem; text-transform: uppercase;">Team RouteMind</p>
             <h1>Heterogeneous Fleet<br>Optimization</h1>
             <p class="subtitle">A Site-Dependent Capacitated Vehicle Routing Problem (SD-CVRP) <br>Solver for GHMC's
                 Logistics</p>
@@ -44,24 +51,24 @@
             <!-- Key Findings / Target Outcomes -->
             <div class="key-findings">
                 <div class="finding-card">
-                    <span class="finding-value">2,590 km</span>
+                    <span class="finding-value">3,093 km</span>
                     <span class="finding-label">Total Distance</span>
-                    <span class="finding-detail">~10 km/vehicle avg</span>
+                    <span class="finding-detail">~35.1 km/active vehicle avg</span>
                 </div>
                 <div class="finding-card">
-                    <span class="finding-value">45 min</span>
+                    <span class="finding-value">96 min</span>
                     <span class="finding-label">Avg Turnaround</span>
                     <span class="finding-detail">Collection → SCTP → Return</span>
                 </div>
                 <div class="finding-card">
-                    <span class="finding-value">271</span>
+                    <span class="finding-value">220</span>
                     <span class="finding-label">Total Trips</span>
                     <span class="finding-detail">100% GVP Coverage</span>
                 </div>
                 <div class="finding-card">
                     <span class="finding-value">2.5</span>
                     <span class="finding-label">Trips/Shift</span>
-                    <span class="finding-detail">Per Vehicle Avg</span>
+                    <span class="finding-detail">Per Active Vehicle Avg</span>
                 </div>
             </div>
 
@@ -70,13 +77,9 @@
                 <span class="separator">|</span>
                 <span><strong>Waste:</strong> 1,349 T/Day</span>
                 <span class="separator">|</span>
-                <span><strong>Fleet:</strong> 108 Vehicles</span>
+                <span><strong>Fleet:</strong> 88 Active Vehicles</span>
                 <span class="separator">|</span>
-                <span><strong>CO₂ Intensity:</strong> 0.52 kg/T</span>
-            </div>
-            <div class="scroll-indicator">
-                <span>Full Technical Report</span>
-                <div class="mouse"></div>
+                <span><strong>CO₂ Intensity:</strong> 0.80 kg/T</span>
             </div>
         </div>
         <div class="hero-bg"></div>
@@ -94,7 +97,7 @@
                 </p>
                 <p>Our approach integrates geospatial road-width constraints with a "Green Cascade" heuristic to
                     optimize
-                    collection points, achieves 100% service coverage while reducing carbon intensity to <strong>0.52 kg
+                    collection points, achieves 100% service coverage while reducing carbon intensity to <strong>0.80 kg
                         CO<sub>2</sub>/Tonne</strong> (Global Best-in-Class). The topology-aware
                     routing reduced the 4T fleet dependencies, achieving a sustainable <strong>2.5 trips/day</strong>
                     schedule.</p>
@@ -210,7 +213,7 @@
             <div class="content-block">
                 <h3>1.2 Problem Statement</h3>
                 <p>The objective is to minimize the total operational cost (proxy for CO<sub>2</sub> emissions) for
-                    collecting <strong>1,351 Tonnes</strong> of waste daily from <strong>1,583 Garbage Vulnerable Points
+                    collecting <strong><span id="auth-problem-waste">1,349</span> Tonnes</strong> of waste daily from <strong><span id="auth-problem-gvps">1,583</span> Garbage Vulnerable Points
                         (GVPs)</strong>, subject to:</p>
 
                 <div class="grid-2">
@@ -262,19 +265,18 @@
                                     <th>Requirement</th>
                                     <th>Solution</th>
                                     <th>Outcome</th>
-                                    <th>Trips</th>
-                                    <th>Fleet</th>
-                                    <th>Depots</th>
-                                    <th>GVPs Serviced</th>
-                                    <th>Total Distance</th>
-                                    <th>CO2 Emissions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 <tr>
                                     <td>Minimize Travel</td>
                                     <td>Green-weighted costs</td>
-                                    <td><strong>2,590 km</strong></td>
+                                    <td><strong><span id="auth-compliance-distance">3,093</span> km</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>100% Service</td>
+                                    <td>Assignment Constraint</td>
+                                    <td><strong><span id="auth-compliance-gvps">1,583</span> GVPs</strong></td>
                                 </tr>
                                 <tr>
                                     <td>Site-Dependency</td>
@@ -582,9 +584,8 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
 
             <!-- 4.0 AI Optimization Performance (NEW) -->
             <div class="card">
-                <h3>4.0 AI Optimization Performance (GA Convergence)</h3>
-                <p>Telemetry from the Hybrid Genetic Algorithm during the training phase. The solver minimized the cost
-                    function (Combined Distance + Fleet Penalty) over 50 generations.</p>
+                <h3>4.0 AI Optimization — Route Distance Trend</h3>
+                <p>Running best route distance observed across all generated trips. Each point shows the shortest individual trip distance found up to that index — a proxy for solver quality over the optimization run.</p>
                 <div class="chart-wrapper" style="height: 350px;">
                     <canvas id="convergenceChart"></canvas>
                 </div>
@@ -621,43 +622,43 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                                 <td><strong>Trips Generated</strong></td>
                                 <td>28</td>
                                 <td>56</td>
-                                <td>187</td>
-                                <td><strong>271</strong></td>
+                                <td>136</td>
+                                <td><strong>220</strong></td>
                             </tr>
                             <tr>
                                 <td><strong>Avg Trips/Truck</strong></td>
                                 <td>2.0</td>
                                 <td>2.0</td>
-                                <td>2.8</td>
-                                <td>2.5</td>
+                                <td>2.1</td>
+                                <td>2.0</td>
                             </tr>
                             <tr>
                                 <td><strong>Waste Cleared (T)</strong></td>
-                                <td>443</td>
-                                <td>455</td>
-                                <td>450</td>
+                                <td>426</td>
+                                <td>448</td>
+                                <td>476</td>
                                 <td><strong>1,349</strong></td>
                             </tr>
                             <tr>
                                 <td><strong>Distance (km)</strong></td>
-                                <td>316</td>
-                                <td>557</td>
-                                <td>1,717</td>
-                                <td><strong>2,590</strong></td>
+                                <td>769</td>
+                                <td>1,166</td>
+                                <td>1,158</td>
+                                <td><strong>3,093</strong></td>
                             </tr>
                             <tr>
                                 <td><strong>CO2 (kg)</strong></td>
-                                <td style="color: #2ecc71;">174</td>
-                                <td style="color: #f1c40f;">195</td>
-                                <td style="color: #e74c3c;">329</td>
-                                <td><strong>698</strong></td>
+                                <td style="color: #2ecc71;">423</td>
+                                <td style="color: #f1c40f;">408</td>
+                                <td style="color: #e74c3c;">232</td>
+                                <td><strong>1,063</strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="note" style="margin-top: 15px;">
-                    <strong>Key Finding:</strong> The 4T fleet requires <strong>2.7 trips/day</strong> average due to
+                    <strong>Key Finding:</strong> The 4T fleet requires <strong>2.1 trips/day</strong> average due to
                     inventory constraints. The multi-trip scheduling logic (TRIPS_PER_VEHICLE = 3) ensures 100%
                     clearance within 8-hour shifts.
                 </div>
@@ -729,11 +730,10 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                     <h3>4.2 CO<sub>2</sub> Emission Efficiency</h3>
                     <img src="chart_ton_km_efficiency.png" alt="Emission Efficiency"
                         style="width:100%; border-radius:8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
-                    <p class="chart-note">The optimization successfully balanced the load. The small fleet
-                        (4T) now
-                        generates only <strong>38% of total network emissions</strong> (down from >60%), with 16T and 8T
-                        fleets
-                        sharing the workload effectively (30% and 32% respectively).</p>
+                    <p class="chart-note" id="auth-emission-note">The optimization successfully balanced the load.
+                        Current CO<sub>2</sub> share by fleet is <strong id="auth-co2-4t-share">22%</strong> for 4T,
+                        <strong id="auth-co2-16t-share">40%</strong> for 16T, and
+                        <strong id="auth-co2-8t-share">38%</strong> for 8T.</p>
                 </div>
             </div>
 
@@ -765,8 +765,9 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                 <div class="gantt-header">
                     <div>
                         <h3>4.4 Comprehensive Master Fleet Schedule</h3>
-                        <p>Detailed temporal analysis of all 262 routes across the 18 zones, verifying multi-trip
-                            feasibility within an 8-hour shift.</p>
+                        <p>Detailed temporal analysis of all <span id="auth-gantt-routes">220</span> routes across
+                            <span id="auth-gantt-zones">18</span> zones, verifying multi-trip feasibility within an
+                            8-hour shift.</p>
                     </div>
                     <div class="gantt-controls">
                         <a href="chart_full_fleet_schedule.png" target="_blank" class="btn-gantt">Open High-Res PNG</a>
@@ -776,8 +777,9 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                     <img src="chart_full_fleet_schedule.png" alt="Master Gantt Schedule">
                 </div>
                 <p class="chart-note" style="margin-top:15px; text-align:center;">
-                    <i class="fas fa-info-circle"></i> Scroll vertically to view all 108 physical trucks and their
-                    assigned trip sequences.
+                    <i class="fas fa-info-circle"></i> Scroll vertically to view all
+                    <span id="auth-gantt-trucks">108</span> available physical fleet slots.
+                    Active in this run: <span id="auth-gantt-active-trucks">88</span> vehicles with assigned trip sequences.
                 </p>
             </div>
 
@@ -795,8 +797,9 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                     <ul class="detailed-list">
                         <li><strong>Traffic Data:</strong> The current model uses static Time-of-Day factors (1.2x,
                             1.8x). Real-time API integration would improve ETA accuracy.</li>
-                        <li><strong>Turnaround Time:</strong> The 2.7 trips/day schedule assumes perfect turnaround at
-                            SCTPs (20 mins). Any delay at the transfer station will cascade, potentially extending
+                        <li><strong>Turnaround Time:</strong> The <span id="auth-conclusion-trips-per-4t">2.1</span>
+                            trips/day 4T schedule assumes near-ideal turnaround at SCTPs (20 mins). Any delay at the
+                            transfer station will cascade, potentially extending
                             shifts beyond 8 hours.</li>
                     </ul>
                 </div>
@@ -807,7 +810,8 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                             <span class="icon">✅</span>
                             <h4>Fleet is Sufficient</h4>
                         </div>
-                        <p>With 2.7 trips/day, the current fleet of 66 small trucks is <strong>sufficient</strong>.</p>
+                        <p>With <span id="auth-reco-trips-per-4t">2.1</span> trips/day, the current fleet of
+                            <span id="auth-reco-4t-fleet">66</span> small trucks is <strong>sufficient</strong>.</p>
                     </div>
                     <div class="rec-card">
                         <div class="rec-header">
@@ -855,12 +859,12 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
                         <tbody>
                             <tr>
                                 <td><strong>GVPs</strong></td>
-                                <td>1,583</td>
+                                <td><span id="auth-scalability-gvps">1,583</span></td>
                                 <td>10,000+</td>
                             </tr>
                             <tr>
                                 <td><strong>Zones (SCTPs)</strong></td>
-                                <td>18</td>
+                                <td><span id="auth-scalability-zones">18</span></td>
                                 <td>Dynamic K-Means</td>
                             </tr>
                             <tr>
@@ -893,7 +897,7 @@ TRIPS_PER_VEHICLE = 3 </code></pre>
 
     <footer>
         <div class="container">
-            <p>Made by <strong>Vikramaditya Shah Bundela GS25MTECH11115</strong> from <strong>IIT Hyderabad</strong>
+            <p>Copyright &copy; 2026 <strong>Vikramaditya Shah Bundela</strong> | <strong>IIT Hyderabad</strong>
             </p>
         </div>
     </footer>
@@ -8890,7 +8894,7 @@ TRIPS_PER_VEHICLE = 3
 
     <template id="tmpl-fleet-table">
         <h3>Table 4.1: Fleet Utilization Analysis 🚛</h3>
-        <p>The Aggressive optimization utilizes 100% of all vehicle capacity with multi-trip routing.</p>
+        <p id="auth-fleet-summary">The optimization uses the available fleet through multi-trip routing based on real route assignments.</p>
         <div class="table-responsive">
             <table class="modal-table">
 
@@ -8922,14 +8926,14 @@ TRIPS_PER_VEHICLE = 3
                         <td><strong>4T (Small)</strong></td>
                         <td>66</td>
                         <td>66</td>
-                        <td>187</td>
-                        <td class="good-data"><strong>283%</strong></td>
+                        <td>136</td>
+                        <td class="good-data"><strong>206%</strong></td>
                     </tr>
                 </tbody>
 
             </table>
         </div>
-        <div class="note" style="margin-top:15px;">
+        <div class="note" id="auth-fleet-insight" style="margin-top:15px;">
             <strong>Key Insight:</strong> Utilization > 100% indicates multi-trip efficiency. All 108 vehicles are fully
             utilized.
         </div>
@@ -9061,7 +9065,7 @@ TRIPS_PER_VEHICLE = 3
 
         <h4>Output Formats:</h4>
         <ul class="detailed-list">
-            <li><strong>GeoJSON:</strong> 257 route polylines with properties (vehicle_id, load, CO2)</li>
+            <li id="auth-geojson-output"><strong>GeoJSON:</strong> 220 route polylines with properties (vehicle_id, load, CO2)</li>
             <li><strong>QGIS Project:</strong> High-resolution A2 Master Schedule map</li>
             <li><strong>Web Interactive:</strong> This infographic with Leaflet.js</li>
             <li><strong>Simulation:</strong> Animated truck movement visualization</li>
@@ -9077,9 +9081,9 @@ TRIPS_PER_VEHICLE = 3
         <p style="margin-top:15px;"><strong>Deliverable:</strong> Interactive map + Excel Schedule + PDF Report</p>
     </template>
 
-    <!-- Back to Top -->
-    <div id="backToTop" title="Back to Top">
-        <i class="fas fa-chevron-up"></i>
+    <!-- Quick Jump to Simulation -->
+    <div id="backToTop" title="Go to Simulation" aria-label="Go to Simulation">
+        <span class="back-to-sim-arrow" aria-hidden="true">&#8595;</span>
     </div>
 
     <!-- HUD Overlay -->
@@ -9087,7 +9091,7 @@ TRIPS_PER_VEHICLE = 3
         <div class="hud-header" onclick="toggleHUD()">
             <div class="hud-header-left">
                 <div class="pulse-icon"></div>
-                <h4>Mission Control</h4>
+                <h4>Route Telemetry</h4>
             </div>
             <div class="hud-toggle">
                 <i class="fas fa-compress-alt" id="hudToggleIcon"></i>
@@ -9121,7 +9125,7 @@ TRIPS_PER_VEHICLE = 3
                 </div>
             </div>
 
-            <div class="hud-status">Telemetry Feed Active ● Routes: <span id="route-count-display">271</span></div>
+            <div class="hud-status">Telemetry Feed Active ● Routes: <span id="route-count-display">220</span></div>
         </div>
     </div>
 
@@ -9130,9 +9134,15 @@ TRIPS_PER_VEHICLE = 3
         <div class="container text-center">
             <!-- Footer Logos -->
             <div class="footer-logos">
-                <img src="Daco_4233180.png" alt="IIT Hyderabad" class="footer-logo iith-logo">
-                <img src="horizontal-white-768x407.png" alt="Elan & nVision" class="footer-logo elan-logo">
-                <img src="GHMC_logo.png" alt="GHMC" class="footer-logo ghmc-logo">
+                <a href="https://www.iith.ac.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit IIT Hyderabad website">
+                    <img src="Daco_4233180.png" alt="IIT Hyderabad" class="footer-logo iith-logo">
+                </a>
+                <a href="https://nvisionx.elan.org.in" target="_blank" rel="noopener noreferrer" aria-label="Visit Elan & nVision website">
+                    <img src="horizontal-white-768x407.png" alt="Elan & nVision" class="footer-logo elan-logo">
+                </a>
+                <a href="https://www.ghmc.gov.in/" target="_blank" rel="noopener noreferrer" aria-label="Visit GHMC website">
+                    <img src="GHMC_logo.png" alt="GHMC" class="footer-logo ghmc-logo">
+                </a>
             </div>
 
             <div class="footer-grid">

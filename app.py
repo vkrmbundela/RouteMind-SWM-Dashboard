@@ -3,7 +3,6 @@ from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import sys
 import os
-import threading
 
 # Add parent to path
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
@@ -55,9 +54,10 @@ def simulate():
             f['properties']['zone'] = sctp_info['SCTP_Name']
             all_features.append(f)
             
-        total_dist += result['metrics']['total_dist']
-        total_load += result['metrics']['total_waste']
-        total_co2 += result['metrics']['total_co2']
+        metrics = result.get('metrics', {})
+        total_dist += metrics.get('total_dist', 0)
+        total_load += metrics.get('total_waste', 0)
+        total_co2 += metrics.get('total_co2', 0)
             
     response = {
         "routes": {

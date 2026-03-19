@@ -2,37 +2,43 @@
 
 /* Mission Control HUD */
 .hud-overlay {
-    position: fixed;
-    bottom: 25px;
-    right: 25px;
-    width: 300px;
-    background: rgba(18, 22, 33, 0.95);
+    position: relative;
+    bottom: auto;
+    right: auto;
+    width: 100%;
+    max-width: 940px;
+    margin: 10px auto 12px;
+    background: rgba(255, 255, 255, 0.92);
     -webkit-backdrop-filter: blur(15px);
     backdrop-filter: blur(15px);
-    border: 1px solid rgba(52, 152, 219, 0.3);
-    border-radius: 20px;
-    color: #fff;
-    z-index: 9999;
-    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), inset 0 0 10px rgba(52, 152, 219, 0.1);
+    border: 1px solid rgba(31, 95, 157, 0.18);
+    border-radius: 14px;
+    color: #223243;
+    z-index: 20;
+    box-shadow: 0 8px 24px rgba(17, 47, 76, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
     font-family: 'Outfit', sans-serif;
     overflow: hidden;
     transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .hud-overlay.minimized {
-    transform: translateY(calc(100% - 45px));
-    width: 180px;
-    opacity: 0.8;
+    max-height: 52px;
+    overflow: hidden;
+    opacity: 0.9;
 }
 
 .hud-overlay.minimized:hover {
     opacity: 1;
 }
 
+.hud-overlay.minimized .hud-body {
+    display: none;
+}
+
 .hud-header {
-    background: linear-gradient(90deg, rgba(52, 152, 219, 0.2), transparent);
-    padding: 12px 18px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(90deg, rgba(52, 152, 219, 0.14), rgba(255, 255, 255, 0.8));
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(31, 95, 157, 0.14);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -47,10 +53,10 @@
 
 .hud-header h4 {
     margin: 0;
-    font-size: 0.85rem;
+    font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 1px;
-    color: #dfe6e9;
+    color: #1f3550;
 }
 
 .pulse-icon {
@@ -80,32 +86,32 @@
 }
 
 .hud-body {
-    padding: 15px;
+    padding: 10px 14px 12px;
 }
 
 .hud-stat {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .hud-stat .label {
     font-size: 0.75rem;
-    color: #b2bec3;
+    color: #6b7b8a;
 }
 
 .hud-stat .value {
     font-family: 'Fira Code', monospace;
     font-size: 0.9rem;
     font-weight: 600;
-    color: #2ecc71;
+    color: #1d8f58;
 }
 
 .hud-progress-wrapper {
     height: 4px;
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(31, 95, 157, 0.12);
     border-radius: 2px;
-    margin: 15px 0 10px;
+    margin: 10px 0 8px;
     overflow: hidden;
 }
 
@@ -117,8 +123,8 @@
 }
 
 .hud-status {
-    font-size: 0.7rem;
-    color: #636e72;
+    font-size: 0.72rem;
+    color: #6b7b8a;
     text-align: center;
     font-style: italic;
 }
@@ -159,22 +165,22 @@
 /* HUD Grid */
 .hud-grid-2 {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 15px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 8px;
 }
 
 .hud-stat-mini {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 8px 10px;
-    border-radius: 8px;
+    background: rgba(31, 95, 157, 0.07);
+    padding: 7px 8px;
+    border-radius: 7px;
     text-align: center;
 }
 
 .label-mini {
     display: block;
-    font-size: 0.65rem;
-    color: #b2bec3;
+    font-size: 0.62rem;
+    color: #5f7386;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 3px;
@@ -182,9 +188,15 @@
 
 .value-mini {
     font-family: 'Fira Code', monospace;
-    font-size: 0.85rem;
+    font-size: 0.92rem;
     font-weight: 700;
-    color: #fff;
+    color: #20364f;
+}
+
+@media (max-width: 900px) {
+    .hud-grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 /* Sponsor Logos - Hero Section */
@@ -334,7 +346,7 @@
 
 /* Premium Buttons */
 .btn-premium {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #2ecc71 0%, #1a9c5a 100%);
     color: white;
     border: none;
     padding: 12px 24px;
@@ -343,7 +355,7 @@
     letter-spacing: 0.5px;
     transition: all 0.3s ease;
     cursor: pointer;
-    box-shadow: 0 4px 15px rgba(118, 75, 162, 0.3);
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -354,7 +366,7 @@
 
 .btn-premium:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(118, 75, 162, 0.5);
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.5);
     filter: brightness(1.1);
 }
 
@@ -364,7 +376,7 @@
 
 .btn-outline-premium {
     background: transparent;
-    border: 2px solid #667eea;
+    border: 2px solid #2ecc71;
     color: #fff;
     padding: 10px 22px;
     border-radius: 10px;
@@ -374,8 +386,8 @@
 }
 
 .btn-outline-premium:hover {
-    background: #667eea;
-    box-shadow: 0 0 20px rgba(102, 126, 234, 0.4);
+    background: #2ecc71;
+    box-shadow: 0 0 20px rgba(46, 204, 113, 0.4);
 }
 
 /* Section Spacing */
@@ -554,4 +566,20 @@ section {
 
 .gantt-container::-webkit-scrollbar-thumb:hover {
     background: #555;
+}
+
+/* Section 5 (Conclusion) spacing and card height fixes */
+#recommendations .grid-2 {
+    align-items: start;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+#recommendations .grid-2 > .card {
+    align-self: start;
+    height: auto;
+}
+
+#recommendations > .container > .card {
+    margin-top: 2rem;
 }
